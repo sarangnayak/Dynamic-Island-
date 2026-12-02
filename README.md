@@ -26,17 +26,17 @@ graph TB
         E[EventBus]
     end
     subgraph Core ["State Machine"]
-        S["CurrentIslandState<br>.collapsed &#124; .expanding(Type)"]
+        S["CurrentIslandState<br>collapsed OR expanding(Type)"]
         T[Transition Guards]
     end
     subgraph Animation ["Spring Engine"]
         V[Verlet Integrator]
-        SC["SpringComposer<br>stiffness × damping"]
+        SC["SpringComposer<br>stiffness x damping"]
         MP[Morph Path Interpolator]
     end
     subgraph UI ["Presentation"]
         IC[IslandContainer]
-        PANELS["Content Panels<br>call · music · timer · nav · custom"]
+        PANELS["Content Panels<br>call / music / timer / nav / custom"]
     end
     A --> E --> S --> T --> V --> SC --> MP --> IC --> PANELS
 
